@@ -1,0 +1,8 @@
+User-agent: *
+Disallow:
+
+User-agent: Yandex
+Disallow:
+Clean-param: q /doc/
+
+Sitemap: http://illuminatirex.ru/sitemap.xml
