@@ -45,6 +45,10 @@
     .file-type{font:10px 'Space Mono';color:var(--muted);border:1px solid var(--line);padding:7px 8px;text-align:center}
     .file-arrow{font:18px 'Space Mono';color:var(--cyan);text-align:right}
     .empty{display:none;padding:35px 16px;border-bottom:1px solid var(--line);color:var(--muted);font:12px 'Space Mono'}
+    .file[hidden]{display:none}
+    .filters{display:flex;gap:8px}
+    button.tag{cursor:pointer}
+    button.tag[aria-pressed="true"]{border-color:var(--acid);color:var(--acid)}
     footer{padding:30px 0 42px;border-top:1px solid var(--line);color:var(--muted);font:10px 'Space Mono';display:flex;justify-content:space-between;gap:15px;letter-spacing:.05em}
     @media(max-width:760px){
       .wrap{width:min(100% - 28px,1180px)}.navlinks{display:none}
@@ -62,7 +66,7 @@
   <div class="wrap">
     <nav>
       <a class="brand" href="../index.html">illuminati<i>rex</i></a>
-      <div class="navlinks"><a href="../index.html">главная</a><a href="#catalog">архив</a></div>
+      <div class="navlinks"><a href="../index.html">главная</a><a href="#catalog">архив</a><a href="../project/index.html">проект</a></div>
       <span>DOC / ARCHIVE</span>
     </nav>
 
@@ -85,43 +89,44 @@
         </div>
         <div class="toolbar">
           <input class="search" id="search" type="search" placeholder="Поиск по названию документа…" aria-label="Поиск по документам">
+          <div class="filters" role="group" aria-label="Тип файла"><button type="button" class="tag" data-type="" aria-pressed="true">ВСЕ</button><button type="button" class="tag" data-type="DOCX" aria-pressed="false">DOCX</button><button type="button" class="tag" data-type="TXT" aria-pressed="false">TXT</button></div>
           <span class="count" id="count" aria-live="polite">12 / 12 FILES</span>
         </div>
         <div class="filelist" id="filelist">
-          <a class="file" href="Illuminatus_Dirigens_ru.docx" data-name="Illuminatus Dirigens ru">
+          <a class="file" href="Illuminatus_Dirigens_ru.docx" data-keys="иллюминатус диригенс шотландский рыцарь иллюминаты перевод" data-name="Illuminatus Dirigens ru">
             <span class="file-num">01</span><span class="file-name">Illuminatus_Dirigens_ru.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
           </a>
-          <a class="file" href="Noveyshie_Trudy_Spartaka_I_Filona_V_Ordine_Illyuminatov_Russky_Perevod.docx" data-name="Noveyshie Trudy Spartaka I Filona V Ordine Illyuminatov Russky Perevod">
+          <a class="file" href="Noveyshie_Trudy_Spartaka_I_Filona_V_Ordine_Illyuminatov_Russky_Perevod.docx" data-keys="новейшие труды спартака и филона в ордене иллюминатов перевод spartacus philo" data-name="Noveyshie Trudy Spartaka I Filona V Ordine Illyuminatov Russky Perevod">
             <span class="file-num">02</span><span class="file-name">Noveyshie_Trudy_Spartaka_I_Filona_V_Ordine_Illyuminatov_Russky_Perevod.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
           </a>
-          <a class="file" href="REX.txt" data-name="REX">
+          <a class="file" href="REX.txt" data-keys="рекс" data-name="REX">
             <span class="file-num">03</span><span class="file-name">REX.txt</span><span class="file-type">TXT</span><span class="file-arrow">↗</span>
           </a>
-          <a class="file" href="Spravochnik_Yorkskogo_Ustava-v2.docx" data-name="Spravochnik Yorkskogo Ustava">
+          <a class="file" href="Spravochnik_Yorkskogo_Ustava-v2.docx" data-keys="справочник йоркского устава york rite" data-name="Spravochnik Yorkskogo Ustava">
             <span class="file-num">04</span><span class="file-name">Spravochnik_Yorkskogo_Ustava-v2.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
           </a>
-          <a class="file" href="bavarian_illuminati_codes.docx" data-name="bavarian illuminati codes">
+          <a class="file" href="bavarian_illuminati_codes.docx" data-keys="баварские иллюминаты шифры коды" data-name="bavarian illuminati codes">
             <span class="file-num">05</span><span class="file-name">bavarian_illuminati_codes.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
           </a>
-          <a class="file" href="dpsh_33_complete_manual_with_rituals.docx" data-name="dpsh 33 complete manual with rituals">
+          <a class="file" href="dpsh_33_complete_manual_with_rituals.docx" data-keys="дпшу древний принятый шотландский устав 33 градуса ритуалы руководство scottish rite" data-name="dpsh 33 complete manual with rituals">
             <span class="file-num">06</span><span class="file-name">dpsh_33_complete_manual_with_rituals.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
           </a>
-          <a class="file" href="dpsh_33_degrees.docx" data-name="dpsh 33 degrees">
+          <a class="file" href="dpsh_33_degrees.docx" data-keys="дпшу древний принятый шотландский устав 33 градуса степени scottish rite" data-name="dpsh 33 degrees">
             <span class="file-num">07</span><span class="file-name">dpsh_33_degrees.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
           </a>
-          <a class="file" href="memphis_misraim_degrees.docx" data-name="memphis misraim degrees">
+          <a class="file" href="memphis_misraim_degrees.docx" data-keys="мемфис мицраим степени градусы" data-name="memphis misraim degrees">
             <span class="file-num">08</span><span class="file-name">memphis_misraim_degrees.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
           </a>
-          <a class="file" href="memphis_misraim_full_encyclopedia.docx" data-name="memphis misraim full encyclopedia">
+          <a class="file" href="memphis_misraim_full_encyclopedia.docx" data-keys="мемфис мицраим энциклопедия" data-name="memphis misraim full encyclopedia">
             <span class="file-num">09</span><span class="file-name">memphis_misraim_full_encyclopedia.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
           </a>
-          <a class="file" href="Вайсгаупт_Усовершенствованная_система_иллюминатов_RU.txt" data-name="Вайсгаупт Усовершенствованная система иллюминатов RU">
+          <a class="file" href="Вайсгаупт_Усовершенствованная_система_иллюминатов_RU.txt" data-keys="weishaupt вейсгаупт vaishaupt illuminati" data-name="Вайсгаупт Усовершенствованная система иллюминатов RU">
             <span class="file-num">10</span><span class="file-name">Вайсгаупт_Усовершенствованная_система_иллюминатов_RU.txt</span><span class="file-type">TXT</span><span class="file-arrow">↗</span>
           </a>
-          <a class="file" href="Вейсгаупт_Частное_гражданское_право_t1.docx" data-name="Вейсгаупт Частное гражданское право t1">
+          <a class="file" href="Вейсгаупт_Частное_гражданское_право_t1.docx" data-keys="weishaupt вайсгаупт ius civile privatum" data-name="Вейсгаупт Частное гражданское право t1">
             <span class="file-num">11</span><span class="file-name">Вейсгаупт_Частное_гражданское_право_t1.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
           </a>
-          <a class="file" href="Конституции_1762_перевод.docx" data-name="Конституции 1762 перевод">
+          <a class="file" href="Конституции_1762_перевод.docx" data-keys="альберт пайк albert pike constitutions статуты 1786" data-name="Конституции 1762 перевод">
             <span class="file-num">12</span><span class="file-name">Конституции_1762_перевод.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
           </a>
         </div>
@@ -151,19 +156,32 @@
         .replace(/[^\p{L}\p{N}]+/gu, ' ')
         .trim();
 
+      // Кириллица в латиницу: «мемфис» найдёт memphis, «spravochnik» — «справочник».
+      const letters = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ж:'zh',з:'z',и:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+      const translit = (value) => value
+        .replace(/[а-я]/g, (c) => letters[c] ?? c)
+        .replace(/ph/g, 'f')
+        .replace(/y/g, 'i');
+
       const searchableFiles = files.map((file) => ({
         element: file,
-        text: normalize(`${file.dataset.name || ''} ${file.textContent || ''} ${file.getAttribute('href') || ''}`)
+        type: file.querySelector('.file-type').textContent.trim(),
+        text: normalize(`${file.dataset.name || ''} ${file.dataset.keys || ''} ${file.getAttribute('href') || ''}`)
       }));
+
+      searchableFiles.forEach((file) => { file.latin = translit(file.text); });
+      const buttons = Array.from(document.querySelectorAll('[data-type]'));
+      let type = '';
 
       function filterFiles() {
         const query = normalize(searchInput.value);
         const terms = query ? query.split(/\s+/).filter(Boolean) : [];
         let visible = 0;
 
-        searchableFiles.forEach(({ element, text }) => {
-          // Все слова запроса должны присутствовать в названии файла.
-          const matches = terms.every((term) => text.includes(term));
+        searchableFiles.forEach(({ element, text, latin, type: fileType }) => {
+          // Каждое слово запроса должно найтись в названии или ключевых словах.
+          const matches = (!type || type === fileType)
+            && terms.every((term) => text.includes(term) || latin.includes(translit(term)));
           element.hidden = !matches;
           if (matches) visible += 1;
         });
@@ -175,6 +193,21 @@
 
       searchInput.addEventListener('input', filterFiles);
       searchInput.addEventListener('search', filterFiles);
+
+      buttons.forEach((button) => button.addEventListener('click', () => {
+        type = button.dataset.type;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        filterFiles();
+      }));
+
+      // Esc очищает поиск, «/» ставит курсор в строку поиска.
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') { searchInput.value = ''; filterFiles(); }
+        if (event.key === '/' && document.activeElement !== searchInput) { event.preventDefault(); searchInput.focus(); }
+      });
+
+      // Ссылка вида index.html?q=мемфис сразу открывает результат.
+      searchInput.value = new URLSearchParams(location.search).get('q') || '';
 
       // Начальное состояние и корректная работа при загрузке страницы.
       filterFiles();
