@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06080c">
+  <meta name="description" content="Каталог документов illuminatirex.">
+  <title>Архив документов — illuminatirex</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#06080c;--panel:#0c1118;--ink:#edf5f2;--muted:#96a5a0;--line:rgba(195,255,241,.15);--acid:#b8ff3d;--cyan:#55f7e3;--hot:#ff5775}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;overflow-x:hidden;min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    .grid{position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(85,247,227,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(85,247,227,.028) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(#000,transparent 85%)}
+    .noise{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");mix-blend-mode:screen}
+    .wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+    nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font:11px 'Space Mono';letter-spacing:.08em;text-transform:uppercase}
+    .brand{font:800 18px Syne;letter-spacing:-.04em}.brand i{font-style:normal;color:var(--acid)}
+    .navlinks{display:flex;gap:24px;color:var(--muted)}.navlinks a:hover{color:var(--cyan)}
+    .hero{padding:105px 0 70px;border-bottom:1px solid var(--line)}
+    .eyebrow{font:700 12px 'Space Mono';color:var(--acid);letter-spacing:.12em;text-transform:uppercase}
+    h1{font:800 clamp(52px,9vw,108px)/.9 Syne;letter-spacing:-.075em;margin:22px 0}
+    h1 span{color:transparent;-webkit-text-stroke:1px rgba(237,245,242,.75)}
+    .intro{max-width:620px;color:#bdcac5;font-size:17px;line-height:1.75;margin:0}
+    .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+    .tag{font:11px 'Space Mono';border:1px solid var(--line);padding:9px 11px;color:var(--cyan);background:rgba(85,247,227,.03)}
+    .section{padding:65px 0 110px}
+    .sectionhead{display:flex;justify-content:space-between;gap:25px;align-items:baseline;margin-bottom:28px}
+    .sectionhead h2{font:700 clamp(30px,4vw,48px)/.95 Syne;letter-spacing:-.06em;margin:0}
+    .index{font:11px 'Space Mono';color:var(--acid);white-space:nowrap}
+    .toolbar{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap}
+    .search{flex:1;min-width:230px;max-width:560px;border:1px solid var(--line);background:#090e14;color:var(--ink);padding:15px 16px;font:14px Manrope;outline:none;border-radius:0}
+    .search:focus{border-color:var(--cyan)}
+    .count{font:11px 'Space Mono';color:var(--muted)}
+    .filelist{border-top:1px solid var(--line)}
+    .file{display:grid;grid-template-columns:52px minmax(0,1fr) 75px 22px;gap:16px;align-items:center;padding:21px 16px;border-bottom:1px solid var(--line);background:rgba(12,17,24,.55);transition:.22s}
+    .file:hover{background:#111923;padding-left:22px}
+    .file-num{font:11px 'Space Mono';color:var(--acid)}
+    .file-name{font-size:14px;font-weight:600;line-height:1.55;overflow-wrap:anywhere}
+    .file-type{font:10px 'Space Mono';color:var(--muted);border:1px solid var(--line);padding:7px 8px;text-align:center}
+    .file-arrow{font:18px 'Space Mono';color:var(--cyan);text-align:right}
+    .empty{display:none;padding:35px 16px;border-bottom:1px solid var(--line);color:var(--muted);font:12px 'Space Mono'}
+    footer{padding:30px 0 42px;border-top:1px solid var(--line);color:var(--muted);font:10px 'Space Mono';display:flex;justify-content:space-between;gap:15px;letter-spacing:.05em}
+    @media(max-width:760px){
+      .wrap{width:min(100% - 28px,1180px)}.navlinks{display:none}
+      .hero{padding:82px 0 55px}.section{padding:55px 0 80px}
+      .file{grid-template-columns:30px minmax(0,1fr) 54px 16px;gap:10px;padding:18px 8px}
+      .file:hover{padding-left:12px}.file-name{font-size:12px}.file-type{font-size:9px;padding:6px 4px}
+      .sectionhead{align-items:flex-start;flex-direction:column;gap:12px}
+      footer{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="grid"></div><div class="noise"></div>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../index.html">illuminati<i>rex</i></a>
+      <div class="navlinks"><a href="../index.html">главная</a><a href="#catalog">архив</a></div>
+      <span>DOC / ARCHIVE</span>
+    </nav>
+
+    <main>
+      <header class="hero">
+        <div class="eyebrow">Spiritus · Anima · Corpus / 05</div>
+        <h1>Архив<br><span>документов.</span></h1>
+        <p class="intro">Собрание текстов, справочников и материалов. Выберите документ в каталоге, чтобы открыть или сохранить файл.</p>
+        <div class="stats">
+          <span class="tag">12 DOCUMENTS</span>
+          <span class="tag">DOCX · TXT</span>
+          <span class="tag">ILLUMINATIREX</span>
+        </div>
+      </header>
+
+      <section class="section" id="catalog">
+        <div class="sectionhead">
+          <span class="index">05 / БИБЛИОТЕКА ФАЙЛОВ</span>
+          <h2>Каталог.</h2>
+        </div>
+        <div class="toolbar">
+          <input class="search" id="search" type="search" placeholder="Поиск по названию документа…" aria-label="Поиск по документам">
+          <span class="count" id="count" aria-live="polite">12 / 12 FILES</span>
+        </div>
+        <div class="filelist" id="filelist">
+          <a class="file" href="Illuminatus_Dirigens_ru.docx" data-name="Illuminatus Dirigens ru">
+            <span class="file-num">01</span><span class="file-name">Illuminatus_Dirigens_ru.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
+          </a>
+          <a class="file" href="Noveyshie_Trudy_Spartaka_I_Filona_V_Ordine_Illyuminatov_Russky_Perevod.docx" data-name="Noveyshie Trudy Spartaka I Filona V Ordine Illyuminatov Russky Perevod">
+            <span class="file-num">02</span><span class="file-name">Noveyshie_Trudy_Spartaka_I_Filona_V_Ordine_Illyuminatov_Russky_Perevod.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
+          </a>
+          <a class="file" href="REX.txt" data-name="REX">
+            <span class="file-num">03</span><span class="file-name">REX.txt</span><span class="file-type">TXT</span><span class="file-arrow">↗</span>
+          </a>
+          <a class="file" href="Spravochnik_Yorkskogo_Ustava-v2.docx" data-name="Spravochnik Yorkskogo Ustava">
+            <span class="file-num">04</span><span class="file-name">Spravochnik_Yorkskogo_Ustava-v2.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
+          </a>
+          <a class="file" href="bavarian_illuminati_codes.docx" data-name="bavarian illuminati codes">
+            <span class="file-num">05</span><span class="file-name">bavarian_illuminati_codes.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
+          </a>
+          <a class="file" href="dpsh_33_complete_manual_with_rituals.docx" data-name="dpsh 33 complete manual with rituals">
+            <span class="file-num">06</span><span class="file-name">dpsh_33_complete_manual_with_rituals.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
+          </a>
+          <a class="file" href="dpsh_33_degrees.docx" data-name="dpsh 33 degrees">
+            <span class="file-num">07</span><span class="file-name">dpsh_33_degrees.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
+          </a>
+          <a class="file" href="memphis_misraim_degrees.docx" data-name="memphis misraim degrees">
+            <span class="file-num">08</span><span class="file-name">memphis_misraim_degrees.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
+          </a>
+          <a class="file" href="memphis_misraim_full_encyclopedia.docx" data-name="memphis misraim full encyclopedia">
+            <span class="file-num">09</span><span class="file-name">memphis_misraim_full_encyclopedia.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
+          </a>
+          <a class="file" href="Вайсгаупт_Усовершенствованная_система_иллюминатов_RU.txt" data-name="Вайсгаупт Усовершенствованная система иллюминатов RU">
+            <span class="file-num">10</span><span class="file-name">Вайсгаупт_Усовершенствованная_система_иллюминатов_RU.txt</span><span class="file-type">TXT</span><span class="file-arrow">↗</span>
+          </a>
+          <a class="file" href="Вейсгаупт_Частное_гражданское_право_t1.docx" data-name="Вейсгаупт Частное гражданское право t1">
+            <span class="file-num">11</span><span class="file-name">Вейсгаупт_Частное_гражданское_право_t1.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
+          </a>
+          <a class="file" href="Конституции_1762_перевод.docx" data-name="Конституции 1762 перевод">
+            <span class="file-num">12</span><span class="file-name">Конституции_1762_перевод.docx</span><span class="file-type">DOCX</span><span class="file-arrow">↗</span>
+          </a>
+        </div>
+        <div class="empty" id="empty">ПО ЗАПРОСУ НИЧЕГО НЕ НАЙДЕНО.</div>
+      </section>
+    </main>
+    <footer><span>© ILLUMINATIREX</span><span>SPIRITUS · ANIMA · CORPUS</span></footer>
+  </div>
+  <script>
+    const search = document.getElementById('search');
+    const files = [...document.querySelectorAll('.file')];
+    const count = document.getElementById('count');
+    const empty = document.getElementById('empty');
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLocaleLowerCase('ru');
+      let visible = 0;
+      files.forEach(file => {
+        const match = (file.dataset.name + ' ' + file.textContent).toLocaleLowerCase('ru').includes(query);
+        file.hidden = !match;
+        if (match) visible++;
+      });
+      count.textContent = `${visible} / ${files.length} FILES`;
+      empty.style.display = visible ? 'none' : 'block';
+    });
+  </script>
+</body>
+</html>
