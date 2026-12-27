@@ -131,21 +131,54 @@
     <footer><span>© ILLUMINATIREX</span><span>SPIRITUS · ANIMA · CORPUS</span></footer>
   </div>
   <script>
-    const search = document.getElementById('search');
-    const files = [...document.querySelectorAll('.file')];
-    const count = document.getElementById('count');
-    const empty = document.getElementById('empty');
-    search.addEventListener('input', () => {
-      const query = search.value.trim().toLocaleLowerCase('ru');
-      let visible = 0;
-      files.forEach(file => {
-        const match = (file.dataset.name + ' ' + file.textContent).toLocaleLowerCase('ru').includes(query);
-        file.hidden = !match;
-        if (match) visible++;
-      });
-      count.textContent = `${visible} / ${files.length} FILES`;
-      empty.style.display = visible ? 'none' : 'block';
-    });
+    (() => {
+      'use strict';
+
+      const searchInput = document.getElementById('search');
+      const fileList = document.getElementById('filelist');
+      const files = Array.from(fileList.querySelectorAll('.file'));
+      const count = document.getElementById('count');
+      const empty = document.getElementById('empty');
+
+      // Приводит запрос и названия к единому виду:
+      // регистр, диакритика, подчёркивания и дефисы не влияют на поиск.
+      const normalize = (value) => value
+        .normalize('NFKC')
+        .toLocaleLowerCase('ru')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[_\-–—]+/g, ' ')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ')
+        .trim();
+
+      const searchableFiles = files.map((file) => ({
+        element: file,
+        text: normalize(`${file.dataset.name || ''} ${file.textContent || ''} ${file.getAttribute('href') || ''}`)
+      }));
+
+      function filterFiles() {
+        const query = normalize(searchInput.value);
+        const terms = query ? query.split(/\s+/).filter(Boolean) : [];
+        let visible = 0;
+
+        searchableFiles.forEach(({ element, text }) => {
+          // Все слова запроса должны присутствовать в названии файла.
+          const matches = terms.every((term) => text.includes(term));
+          element.hidden = !matches;
+          if (matches) visible += 1;
+        });
+
+        count.textContent = `${visible} / ${files.length} FILES`;
+        empty.style.display = visible === 0 ? 'block' : 'none';
+        fileList.setAttribute('aria-label', `Найдено документов: ${visible}`);
+      }
+
+      searchInput.addEventListener('input', filterFiles);
+      searchInput.addEventListener('search', filterFiles);
+
+      // Начальное состояние и корректная работа при загрузке страницы.
+      filterFiles();
+    })();
   </script>
 </body>
 </html>
